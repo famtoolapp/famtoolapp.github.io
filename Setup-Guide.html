@@ -1,641 +1,650 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Install & Setup Guide - FamToolApp</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Illustrated FamToolApp setup and Android battery guide in English and Hindi.">
+    <title>Setup Guide | FamToolApp</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Noto+Sans+Devanagari:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
     <style>
-        body { padding-top: 2rem; padding-bottom: 2rem; }
-        .container { max-width: 850px; margin: 0 auto; padding: 20px; }
-        .guide-card {
-            background: var(--primary-surface);
-            backdrop-filter: blur(12px); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 30px; margin-bottom: 20px;
+        :root {
+            color-scheme: dark;
+            --bg: #0a0a1a;
+            --surface: #111827;
+            --raised: #1f2937;
+            --border: #30384c;
+            --text: #d1d5db;
+            --muted: #aab2c2;
+            --white: #fff;
+            --purple: #a78bfa;
+            --gradient: linear-gradient(110deg, #7c3aed, #4f46e5);
+            --shadow: 0 25px 50px -12px #0008;
         }
-        h1, h2 { color: var(--accent-teal); margin-bottom: 15px; }
-        .lang-toggle { display: flex; gap: 10px; margin-bottom: 30px; justify-content: flex-end; }
-        .lang-btn {
-            background: var(--glass-surface); border: 1px solid var(--border-color);
-            color: var(--text-primary); padding: 8px 16px; border-radius: 6px; cursor: pointer;
-            font-family: inherit; font-size: 14px; transition: 0.3s;
+        * { box-sizing: border-box; }
+        [hidden] { display: none !important; }
+        html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+        body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.65 Inter, "Noto Sans Devanagari", system-ui, sans-serif; }
+        a { color: var(--purple); text-underline-offset: .2em; }
+        button, select { font: inherit; }
+        button, select, .demo-row { border: 1px solid var(--border); border-radius: .65rem; color: var(--white); background: var(--raised); }
+        button { cursor: pointer; }
+        button:disabled { opacity: .48; cursor: default; }
+        :focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+        h1, h2, h3 { color: var(--white); line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+        h1 { font-size: clamp(2.25rem, 6vw, 3.1rem); font-weight: 900; letter-spacing: -.035em; }
+        h2 { font-size: clamp(1.8rem, 4vw, 2.25rem); font-weight: 800; letter-spacing: -.025em; }
+        h3 { font-size: 1.24rem; font-weight: 800; }
+        p { margin: 0; }
+        .container { width: min(100% - 2rem, 78rem); margin-inline: auto; }
+        .header { position: sticky; z-index: 5; top: 0; background: #050508ed; backdrop-filter: blur(8px); border-bottom: 1px solid #ffffff12; }
+        .header-row { min-height: 5.3rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; padding-block: .75rem; }
+        .logo { color: var(--white); text-decoration: none; font-size: clamp(1.35rem, 4vw, 1.9rem); font-weight: 900; letter-spacing: -.04em; }
+        .logo span, .step-number { color: var(--purple); }
+        .header nav { display: flex; align-items: center; gap: clamp(.65rem, 2.6vw, 2.25rem); flex-wrap: wrap; }
+        .header nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+        .header nav a:hover, .header nav a[aria-current] { color: var(--purple); }
+        .hero { text-align: center; padding-block: clamp(3rem, 6vw, 5rem); }
+        .hero p, .section-head p { color: var(--muted); max-width: 42rem; margin: 1rem auto 0; }
+        .languages { display: inline-flex; gap: .25rem; padding: .25rem; margin-top: 1.5rem; border: 1px solid var(--border); background: var(--surface); border-radius: .8rem; }
+        .languages button { border: 0; background: transparent; padding: .4rem .9rem; font-weight: 700; }
+        .languages button[aria-pressed="true"], .primary { background: var(--gradient); }
+        .step { display: grid; gap: 1.75rem; align-items: center; margin-bottom: clamp(3.5rem, 9vw, 7rem); }
+        .copy, .visual, .device-grid > * { min-width: 0; }
+        .copy { max-width: 33rem; }
+        .step-number { display: inline-block; margin-bottom: .65rem; font-weight: 800; }
+        .copy ol { margin: 1rem 0 0; padding-left: 1.35rem; }
+        .copy li + li { margin-top: .55rem; }
+        .copy li::marker { color: var(--purple); font-weight: 700; }
+        .visual { display: grid; place-items: center; }
+        .panel, .phone { width: min(100%, 29rem); border: 1px solid var(--border); border-radius: 1.5rem; background: var(--surface); box-shadow: var(--shadow); }
+        .panel { padding: clamp(1rem, 4vw, 2rem); }
+        .phone { width: min(100%, 20rem); padding: .65rem; border-width: 2px; border-radius: 2rem; }
+        .phone-inner { overflow: hidden; border-radius: 1.4rem; background: #151d2d; padding: 1rem; }
+        .phone-status { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: .78rem; font-weight: 700; }
+        .status-dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--purple); }
+        .mock-title { color: var(--white); text-align: center; font-size: 1.3rem; font-weight: 800; margin-bottom: 1rem; }
+        .demo-row { padding: .65rem .8rem; margin-top: .6rem; overflow-wrap: anywhere; }
+        .demo-row.primary { text-align: center; border-color: transparent; font-weight: 700; }
+        .section-head { text-align: center; margin-bottom: 2rem; }
+        .device-section { margin-bottom: clamp(3rem, 7vw, 6rem); }
+        .device-section .section-head p + p { margin-top: .6rem; font-size: .92rem; }
+        .device-card { border: 1px solid var(--border); border-radius: 1.5rem; background: var(--surface); padding: clamp(1rem, 3vw, 2rem); }
+        .selectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .selectors label { display: grid; gap: .35rem; min-width: 0; font-weight: 700; }
+        .selectors select { width: 100%; min-width: 0; min-height: 2.8rem; padding: .45rem .6rem; }
+        .device-grid { display: grid; align-items: center; gap: 1.5rem; }
+        .route-status, .route-note { margin-top: .55rem; }
+        .route-status { color: var(--purple); font-weight: 700; }
+        .route-note { color: var(--muted); }
+        .route { list-style: none; padding: 0; margin: .95rem 0; display: grid; gap: .45rem; }
+        .route button { display: flex; align-items: center; gap: .65rem; padding: .45rem .7rem; text-align: left; width: 100%; }
+        .route button[aria-current="step"] { background: #39265e; border-color: var(--purple); }
+        .route button span:first-child { flex: none; min-width: 1.25rem; color: var(--purple); font-weight: 800; }
+        .controls { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap; margin-top: .8rem; }
+        .controls button { padding: .35rem .65rem; min-height: 2.5rem; }
+        .screen { min-height: 11rem; }
+        .screen h3 { margin-bottom: .75rem; }
+        .screen-caption { display: block; margin-top: .4rem; color: var(--muted); }
+        .screen .target { position: relative; border-color: var(--purple); background: #39265e; padding-right: 2.45rem; }
+        .screen .target::after { position: absolute; right: .75rem; top: .8rem; content: ""; width: .75rem; height: .75rem; border: 2px solid var(--purple); border-radius: 50%; }
+        .screen.animate { animation: screen-in .27s ease-out both; }
+        .screen.animate .target::after { animation: tap .65s ease-out both; }
+        @keyframes screen-in { from { opacity: .5; transform: translateX(6px); } }
+        @keyframes tap { 55% { box-shadow: 0 0 0 .4rem #a78bfa30; transform: scale(1.12); } }
+        @keyframes reveal { from { opacity: 0; transform: translateY(16px); } }
+        .step.reveal { animation: reveal .55s ease-out both; }
+        .step.reveal .demo-row { animation: reveal .38s ease-out both; }
+        .step.reveal .demo-row:nth-last-child(2) { animation-delay: .1s; }
+        .step.reveal .demo-row:last-child { animation-delay: .2s; }
+        .warning-demo { margin-top: .7rem; }
+        .warning-demo summary { width: fit-content; color: var(--purple); cursor: pointer; font-weight: 700; }
+        .warning-message { border-color: #795468; background: #2d2230; }
+        .warning-demo[open] .warning-message { animation: reveal .35s ease-out both; }
+        .locked-row { display: flex; justify-content: space-between; gap: .6rem; align-items: center; color: var(--muted); }
+        .locked-switch { flex: none; display: flex; align-items: center; width: 2.5rem; height: 1.4rem; padding: .18rem; border: 1px solid #6a7180; background: #4a5260; border-radius: 2rem; }
+        .locked-switch::before { content: ""; width: .9rem; height: .9rem; background: #aab2c2; border-radius: 100%; }
+        .permission-notes { grid-column: 1 / -1; }
+        .permission-cards { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+        .permission-cards p { color: var(--text); }
+        .footer { background: #050508; border-top: 1px solid #ffffff12; padding-block: 1.5rem; }
+        .footer .container { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; }
+        .source { display: inline-block; margin-top: .6rem; font-size: .9rem; }
+        @media (min-width: 64rem) {
+            .step { grid-template-columns: 1fr 1fr; gap: 4rem; }
+            .step:nth-child(even) .copy { grid-column: 2; grid-row: 1; }
+            .step:nth-child(even) .visual { grid-column: 1; grid-row: 1; }
+            .device-grid { grid-template-columns: 1.1fr .9fr; gap: 3rem; }
         }
-        .lang-btn.active { background: var(--accent-teal); color: var(--bg-main); font-weight: 600; }
-        .step { display: flex; margin-bottom: 25px; align-items: flex-start; }
-        .step-num {
-            background: var(--accent-blue); color: var(--bg-main); font-weight: bold;
-            width: 35px; height: 35px; border-radius: 50%; display: flex;
-            align-items: center; justify-content: center; flex-shrink: 0; margin-right: 15px;
-        }
-        .step-content h3 { margin-bottom: 8px; font-size: 1.1rem; color: #f8fafc; }
-        .step-content p, .step-content ul { color: var(--text-secondary); line-height: 1.6; }
-        .step-content ul { margin-top: 10px; padding-left: 20px; }
-        .step-content li { margin-bottom: 5px; }
-        .warning-box {
-            background: rgba(251, 113, 133, 0.1); border-left: 4px solid var(--accent-red);
-            padding: 15px; border-radius: 4px; margin-top: 15px; color: #fff;
-        }
-        .warning-box h4 { color: var(--accent-red); margin-bottom: 8px; }
-        .note-box {
-            background: rgba(45, 212, 191, 0.1); border-left: 4px solid var(--accent-teal);
-            padding: 15px; border-radius: 4px; margin-top: 15px; color: #fff;
-        }
-        .perm-box {
-            background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2);
-            padding: 15px; border-radius: 8px; margin-bottom: 15px;
-        }
-        .perm-box h4 { color: var(--accent-blue); margin-bottom: 5px; }
-        .back-btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            color: var(--text-secondary); text-decoration: none; margin-bottom: 20px;
-            transition: color 0.3s; font-weight: 500;
-        }
-        .back-btn:hover { color: var(--accent-teal); }
-
-        /* Restricted Settings Visual Guide */
-        .restricted-visual-guide {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            margin: 20px 0;
-        }
-        .rs-step-card {
-            background: rgba(15, 15, 30, 0.8);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 14px;
-            padding: 18px;
-            position: relative;
-            text-align: center;
-        }
-        .rs-step-card .rs-step-num {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #e74c3c;
-            color: white;
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-        .rs-step-card .rs-icon {
-            font-size: 2.2rem;
-            margin: 12px 0 8px;
-        }
-        .rs-step-card .rs-title {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #ecf0f1;
-            margin-bottom: 6px;
-        }
-        .rs-step-card .rs-desc {
-            font-size: 0.78rem;
-            color: #95a5a6;
-            line-height: 1.4;
-        }
-        .rs-phone-mockup {
-            background: #111;
-            border: 2px solid #333;
-            border-radius: 22px;
-            padding: 10px;
-            max-width: 260px;
-            margin: 15px auto;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .rs-phone-screen {
-            background: #1a1a2e;
-            border-radius: 14px;
-            padding: 16px;
-            min-height: 180px;
-        }
-        .rs-popup-mock {
-            background: #2d2d3d;
-            border-radius: 12px;
-            padding: 16px;
-            text-align: center;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .rs-popup-mock .rs-popup-title {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-        .rs-popup-mock .rs-popup-body {
-            font-size: 0.75rem;
-            color: #aaa;
-            line-height: 1.5;
-            margin-bottom: 12px;
-        }
-        .rs-popup-mock .rs-popup-btn {
-            display: inline-block;
-            padding: 6px 20px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 600;
-        }
-        .rs-popup-mock .rs-popup-btn.grey {
-            background: #555;
-            color: #999;
-        }
-        .rs-popup-mock .rs-popup-btn.green {
-            background: #27ae60;
-            color: white;
-        }
-        .rs-menu-mock {
-            background: #2d2d3d;
-            border-radius: 8px;
-            padding: 0;
-            max-width: 200px;
-            margin: 10px auto;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .rs-menu-item {
-            padding: 10px 14px;
-            font-size: 0.8rem;
-            color: #ccc;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            text-align: left;
-        }
-        .rs-menu-item.highlight {
-            background: rgba(231,76,60,0.15);
-            color: #e74c3c;
-            font-weight: 600;
-        }
-        .rs-menu-item:last-child { border-bottom: none; }
-        .rs-affected-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 12px 0;
-        }
-        .rs-affected-chip {
-            background: rgba(231, 76, 60, 0.12);
-            border: 1px solid rgba(231, 76, 60, 0.3);
-            color: #e74c3c;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.78rem;
-            font-weight: 600;
-        }
-        @media (max-width: 480px) {
-            .restricted-visual-guide {
-                grid-template-columns: 1fr;
-            }
+        @media (max-width: 36rem) { .header nav { font-size: .86rem; } }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; }
         }
     </style>
 </head>
 <body>
-    <div class="background-container"><div class="aurora-background"></div></div>
-    
-    <div class="container">
-        <a href="login-signup.html" class="back-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            Back to Application
-        </a>
-
-        <div class="guide-card">
-            <div class="lang-toggle">
-                <button class="lang-btn active" onclick="setLang('en')">English</button>
-                <button class="lang-btn" onclick="setLang('hi')">हिंदी</button>
-            </div>
-            
-            <!-- ENGLISH CONTENT -->
-            <div id="content-en">
-                <h1>Complete Setup Guideline</h1>
-                <p style="color: var(--text-secondary); margin-bottom: 30px;">To ensure the app works properly in the background without interruptions, you must follow these exact instructions on your child's phone.</p>
-
-                <div class="step">
-                    <div class="step-num">1</div>
-                    <div class="step-content">
-                        <h3>Create Account & Verify Gmail (On Website)</h3>
-                        <p>First, you need to create your account on this website (Parent Panel).</p>
-                        <ul>
-                            <li>Go to the <strong>Sign Up</strong> page and create an account.</li>
-                            <li>You must <strong>verify your Gmail account</strong>. If the email is unverified, your account may be deleted.</li>
-                            <li>After verification, <strong>Log In</strong> to the dashboard.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">2</div>
-                    <div class="step-content">
-                        <h3>Disable Google Play Protect</h3>
-                        <p>Before downloading and installing the app, you MUST disable Google Play Protect on the child's phone.</p>
-                        <ul>
-                            <li>Open the <strong>Google Play Store</strong>.</li>
-                            <li>Tap the <strong>Profile Icon</strong> at the top right.</li>
-                            <li>Select <strong>Play Protect</strong> > Tap the <strong>Settings (Gear)</strong> icon.</li>
-                            <li>Turn OFF <strong>"Scan apps with Play Protect"</strong>.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">3</div>
-                    <div class="step-content">
-                        <h3>Download & Install the App</h3>
-                        <p>Now that Play Protect is disabled, proceed to install:</p>
-                        <ul>
-                            <li>While logged into the website dashboard, tap the <strong>"Download APK"</strong> button on the top navigation bar.</li>
-                            <li>Once downloaded, click on the APK file to install it.</li>
-                            <li>If asked, go to settings and enable <strong>"Allow from this source (Unknown Sources)"</strong>.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">4</div>
-                    <div class="step-content">
-                        <h3>Sign In to the App</h3>
-                        <p>Open the installed application on the child's phone.</p>
-                        <ul>
-                            <li><strong>Do NOT choose Sign Up</strong>. Your account is already created.</li>
-                            <li>Choose <strong>Sign In</strong>.</li>
-                            <li>Enter the exact Email and Password you registered with on the website.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">5</div>
-                    <div class="step-content">
-                        <h3>Crucial Permissions (CRITICAL)</h3>
-                        <p>The app will ask for permissions as part of the setup. <strong>It is mandatory to configure these properly</strong>, otherwise the app will stop working in the background.</p>
-
-                        <div class="perm-box">
-                            <h4>1. Draw over other apps (Display over other apps)</h4>
-                            <p><strong>Required:</strong> You must Turn this ON. Without this, the remote <u>Camera and Video features will not run</u> at all.</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>2. Accessibility Settings</h4>
-                            <p><strong>Required:</strong> This is highly essential. If not enabled, the background Camera, Video, Keylogger, and other core features can randomly stop working. 
-                            <br><br><strong>⚠️ Android 13/14/15/16 Note:</strong> If you see a "Restricted Setting" grey popup:<br>
-                            Go to phone <em>Settings > Apps > Click on the Application > Click the 3 dots (⋮) top-right > Allow restricted settings > Enter phone lock.</em> Then go back and enable Accessibility.</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>3. Auto-Start (Background Start)</h4>
-                            <p><strong>Required:</strong> You must allow Auto-Start. If you don't turn this on, the application will completely stop working in the background when the child closes it.</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>4. Battery Optimization</h4>
-                            <p><strong>Required:</strong> Set the Battery Saver or Optimization setting strictly to <strong>Unrestricted / No Restrictions</strong> so the phone's system doesn't kill the app automatically.</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>5. Disable Notifications</h4>
-                            <p><strong>Required:</strong> To ensure the app remains completely hidden, go to phone settings, open the app info, and <strong>Turn OFF all notifications</strong>.</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>6. Device Administrator (Optional)</h4>
-                            <p>If the app does not hide completely on your child's phone and you feel that the child might uninstall the application, you should activate Device Administrator during setup. This prevents the child from easily uninstalling the app.</p>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">6</div>
-                    <div class="step-content">
-                        <h3>⚠️ Fix "Restricted Setting" on Android 13/14/15/16</h3>
-                        <p>On <strong>Android 13 and above</strong>, Google has added a security feature called <strong>"Restricted Settings"</strong>. When you try to enable <strong>SMS Permission, Accessibility Service,</strong> or <strong>Notification Listener</strong> for apps installed via APK (sideloaded), the phone shows a grey popup saying <em>"For your security, this setting is currently unavailable"</em>.</p>
-                        
-                        <div style="margin: 15px 0;">
-                            <p style="color: #e74c3c; font-weight: 600; margin-bottom: 8px;">🔒 This affects these critical permissions:</p>
-                            <div class="rs-affected-list">
-                                <span class="rs-affected-chip">📱 SMS Permission</span>
-                                <span class="rs-affected-chip">♿ Accessibility Service</span>
-                                <span class="rs-affected-chip">🔔 Notification Listener</span>
-                            </div>
-                        </div>
-
-                        <!-- What the popup looks like -->
-                        <div class="warning-box" style="margin-bottom: 20px;">
-                            <h4>What does the "Restricted Setting" popup look like?</h4>
-                            <div class="rs-phone-mockup">
-                                <div class="rs-phone-screen">
-                                    <div class="rs-popup-mock">
-                                        <div class="rs-popup-title">Restricted Setting</div>
-                                        <div class="rs-popup-body">For your security, this setting is currently unavailable.</div>
-                                        <span class="rs-popup-btn grey">OK</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p style="text-align: center; font-size: 0.85rem; color: #fb7185;">👆 If you see this popup, follow the steps below to fix it.</p>
-                        </div>
-
-                        <!-- Step-by-step visual guide -->
-                        <div class="note-box" style="margin-bottom: 15px;">
-                            <h4>✅ How to Fix (Step-by-Step)</h4>
-                        </div>
-
-                        <div class="restricted-visual-guide">
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">1</div>
-                                <div class="rs-icon">⚙️</div>
-                                <div class="rs-title">Open Phone Settings</div>
-                                <div class="rs-desc">Go to your phone's main <strong>Settings</strong> app.</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">2</div>
-                                <div class="rs-icon">📦</div>
-                                <div class="rs-title">Go to Apps</div>
-                                <div class="rs-desc">Find and tap <strong>"Apps"</strong> or <strong>"App Management"</strong>.</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">3</div>
-                                <div class="rs-icon">🔍</div>
-                                <div class="rs-title">Find the App</div>
-                                <div class="rs-desc">Scroll down and tap on <strong>"Settings Storage"</strong> (the installed app).</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">4</div>
-                                <div class="rs-icon">⋮</div>
-                                <div class="rs-title">Tap 3 Dots Menu</div>
-                                <div class="rs-desc">In the top-right corner, tap the <strong>three dots (⋮)</strong> menu icon.</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">5</div>
-                                <div class="rs-icon">🔓</div>
-                                <div class="rs-title">Allow Restricted Settings</div>
-                                <div class="rs-desc">Tap <strong>"Allow restricted settings"</strong> from the menu.</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">6</div>
-                                <div class="rs-icon">🔑</div>
-                                <div class="rs-title">Enter Phone Lock</div>
-                                <div class="rs-desc">Enter your <strong>PIN / Pattern / Password</strong> to confirm.</div>
-                            </div>
-                        </div>
-
-                        <!-- 3-dot menu mockup -->
-                        <div style="margin: 20px 0;">
-                            <p style="font-weight: 600; margin-bottom: 10px; color: #f8fafc;">📋 The 3-dot menu will look like this:</p>
-                            <div class="rs-phone-mockup">
-                                <div class="rs-phone-screen" style="min-height: auto;">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                                        <span style="color: #fff; font-weight: 600; font-size: 0.9rem;">← App info</span>
-                                        <span style="color: #fff; font-size: 1.4rem; cursor: pointer; font-weight: bold;">⋮</span>
-                                    </div>
-                                    <div class="rs-menu-mock">
-                                        <div class="rs-menu-item highlight">🔓 Allow restricted settings</div>
-                                        <div class="rs-menu-item">Uninstall updates</div>
-                                        <div class="rs-menu-item">Open by default</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- After fixing -->
-                        <div class="note-box">
-                            <h4>✅ After completing the above steps:</h4>
-                            <ul>
-                                <li>Go back and try enabling <strong>Accessibility Service</strong> → It will now work!</li>
-                                <li>Go back and try enabling <strong>Notification Listener</strong> → It will now work!</li>
-                                <li>The <strong>SMS Permission</strong> popup will now allow you to press "Allow".</li>
-                            </ul>
-                            <p style="margin-top: 10px; color: #2dd4bf;"><strong>💡 Tip:</strong> You only need to do this ONCE. After allowing restricted settings, all three permissions will work normally.</p>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
-            <!-- HINDI CONTENT -->
-            <div id="content-hi" style="display: none;">
-                <h1>ऐप सेट-अप एवं इंस्टॉलेशन गाइड</h1>
-                <p style="color: var(--text-secondary); margin-bottom: 30px;">बैकग्राउंड में बिना किसी रुकावट के ऐप को चलाने के लिए, आपको बच्चे के फोन पर नीचे दिए गए सभी नियमों का सख्ती से पालन करना होगा।</p>
-
-                <div class="step">
-                    <div class="step-num">1</div>
-                    <div class="step-content">
-                        <h3>अकाउंट बनाएं और Gmail वेरिफाई करें (वेबसाइट पर)</h3>
-                        <p>सबसे पहले आपको हमारी वेबसाइट (पेरेंट्स पैनल) पर अपना अकाउंट बनाना है।</p>
-                        <ul>
-                            <li><strong>Sign Up</strong> पेज पर जाएं और अकाउंट बनाएं।</li>
-                            <li>अकाउंट बनाने के बाद अपनी <strong>Gmail को वेरिफाई करना अनिवार्य है</strong>। यदि जीमेल वेरिफाई नहीं होता है तो आपका अकाउंट डिलीट किया जा सकता है।</li>
-                            <li>वेरिफाई करने के बाद वेबसाइट पर ही <strong>लॉग-इन (Log In)</strong> करें।</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">2</div>
-                    <div class="step-content">
-                        <h3>Play Protect को बंद करें</h3>
-                        <p>ऐप को डाउनलोड और इंस्टॉल करने से पहले बच्चे के फोन में Google Play Protect को बंद (Disable) करना बहुत ज़रूरी है।</p>
-                        <ul>
-                            <li>अपने फोन में <strong>Google Play Store</strong> खोलें।</li>
-                            <li>ऊपर दाईं ओर अपने <strong>Profile Icon</strong> पर क्लिक करें।</li>
-                            <li><strong>Play Protect</strong> चुनें > फिर ऊपर <strong>Settings (गियर आइकॉन)</strong> पर क्लिक करें।</li>
-                            <li><strong>"Scan apps with Play Protect"</strong> को बंद (Turn OFF) कर दें।</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">3</div>
-                    <div class="step-content">
-                        <h3>ऐप डाउनलोड और इंस्टॉल करें</h3>
-                        <p>प्ले प्रोटेक्ट बंद करने के बाद ऐप को इंस्टॉल करें:</p>
-                        <ul>
-                            <li>साइन-इन करने के बाद वेबसाइट के ऊपर नेविगेशन (Nav) बार में दिए गए <strong>"Download APK"</strong> बटन पर क्लिक करके ऐप डाउनलोड करें।</li>
-                            <li>डाउनलोड पूरा होने के बाद APK फाइल पर क्लिक कर इसे इंस्टॉल करें।</li>
-                            <li>अगर फोन "Install unknown apps" की अनुमति मांगे तो Settings में जाकर <strong>"Allow from this source"</strong> को On कर दें।</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">4</div>
-                    <div class="step-content">
-                        <h3>ऐप में Sign In करें</h3>
-                        <p>ऐप इंस्टॉल होने के बाद बच्चे के फोन में इसे खोलें:</p>
-                        <ul>
-                            <li>यहाँ आपको <strong>Sign Up नहीं करना है</strong> क्योंकि आपका अकाउंट पहले ही बन चुका है।</li>
-                            <li>केवल <strong>Sign In</strong> पर क्लिक करें।</li>
-                            <li>वेबसाइट पर रजिस्टर की गई <strong>Email और Password</strong> डालकर लॉग-इन करें।</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">5</div>
-                    <div class="step-content">
-                        <h3>अनिवार्य परमिशन्स (Permissions) सेटिंग्स</h3>
-                        <p>ऐप सेटअप करते समय सारी परमिशन सही से देना ज़रूरी है। <strong>यदि आप इनमें से कुछ छोड़ देते हैं, तो ऐप बैकग्राउंड में काम करना बंद कर देगा।</strong></p>
-
-                        <div class="perm-box">
-                            <h4>1. Draw over other apps (डिस्प्ले ओवर अदर ऐप्स)</h4>
-                            <p><strong>अनिवार्य:</strong> इसे On करना बहुत जरूरी है। इसके बिना ऐप पर रिमोट कैमरा (Camera) और वीडियो (Video) बिल्कुल नहीं चलेगी।</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>2. Accessibility (एक्सेसिबिलिटी)</h4>
-                            <p><strong>अति आवश्यक:</strong> इसे ऑन करना अनिवार्य है। अगर यह परमिशन नहीं दी जाती है, तो बैकग्राउंड में कैमरा, वीडियो और कीलॉगर (Keylogger) काम करना बंद कर सकते हैं। 
-                            <br><br><strong>⚠️ Android 13/14/15/16 के लिए नोट:</strong> अगर आपको "Restricted Setting" का अलर्ट दिखे तो यह करें:<br>
-                            फोन की <em>Settings > Apps > इंस्टॉल की गई एप्लीकेशन पर क्लिक करें > ऊपर 3 डॉट्स (⋮) दबाएं > Allow restricted settings पर क्लिक करें > फोन का लॉक डालें।</em> फिर वापस आकर Accessibility चालू करें।</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>3. Auto-Start (ऑटो-स्टार्ट / बैकग्राउंड रन)</h4>
-                            <p><strong>अनिवार्य:</strong> ऑटो-स्टार्ट को चालू करना बहुत जरूरी है। यदि आप इसे चालू नहीं करते हैं तो ऐप कुछ देर बाद बैकग्राउंड में रुक (Stop) सकती है।</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>4. Battery Optimization (बैटरी ऑप्शन)</h4>
-                            <p><strong>अनिवार्य:</strong> फोन का बैटरी सेवर ऐप को बंद न कर दे, इसके लिए बैटरी सेटिंग में जाकर <strong>Unrestricted</strong> या <strong>No Restrictions</strong> का चयन करें।</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>5. Notifications बंद करें</h4>
-                            <p><strong>अनिवार्य:</strong> अगर आप चाहते हैं कि ऐप फोन में बिल्कुल छिपी (Hidden) रहे, तो फोन की सेटिंग से इस ऐप की सभी <strong>Notificaitons को Turn OFF (बंद)</strong> कर दें।</p>
-                        </div>
-
-                        <div class="perm-box">
-                            <h4>6. Device Administrator (ऑप्शनल / ऐच्छिक)</h4>
-                            <p>अगर आपके बच्चे के मोबाइल में एप्लीकेशन हाइड (Hide) नहीं होती है और आपको लगता है कि बच्चा ऐप को अनइंस्टॉल कर देगा, तो सेटअप के समय आप <strong>Device Administrator</strong> को भी एक्टिव कर सकते हैं। ऐसा करने से बच्चा आसानी से ऐप को अनइंस्टॉल नहीं कर पाएगा।</p>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="step">
-                    <div class="step-num">6</div>
-                    <div class="step-content">
-                        <h3>⚠️ "Restricted Setting" को ठीक करें (Android 13/14/15/16)</h3>
-                        <p><strong>Android 13 और उसके बाद के वर्शन</strong> में Google ने एक सिक्योरिटी फीचर जोड़ा है जिसे <strong>"Restricted Settings"</strong> कहते हैं। जब आप APK से इंस्टॉल की गई ऐप के लिए <strong>SMS परमिशन, Accessibility Service,</strong> या <strong>Notification Listener</strong> ऑन करने की कोशिश करते हैं, तो फोन एक ग्रे (Grey) पॉपअप दिखाता है जिसमें लिखा होता है — <em>"For your security, this setting is currently unavailable"</em>।</p>
-
-                        <div style="margin: 15px 0;">
-                            <p style="color: #e74c3c; font-weight: 600; margin-bottom: 8px;">🔒 इन ज़रूरी परमिशन्स पर असर पड़ता है:</p>
-                            <div class="rs-affected-list">
-                                <span class="rs-affected-chip">📱 SMS परमिशन</span>
-                                <span class="rs-affected-chip">♿ Accessibility सर्विस</span>
-                                <span class="rs-affected-chip">🔔 Notification लिसनर</span>
-                            </div>
-                        </div>
-
-                        <!-- Popup mockup -->
-                        <div class="warning-box" style="margin-bottom: 20px;">
-                            <h4>"Restricted Setting" का पॉपअप कैसा दिखता है?</h4>
-                            <div class="rs-phone-mockup">
-                                <div class="rs-phone-screen">
-                                    <div class="rs-popup-mock">
-                                        <div class="rs-popup-title">Restricted Setting</div>
-                                        <div class="rs-popup-body">For your security, this setting is currently unavailable.</div>
-                                        <span class="rs-popup-btn grey">OK</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p style="text-align: center; font-size: 0.85rem; color: #fb7185;">👆 अगर आपको यह पॉपअप दिखे, तो नीचे दिए गए स्टेप्स फॉलो करें।</p>
-                        </div>
-
-                        <!-- Step-by-step -->
-                        <div class="note-box" style="margin-bottom: 15px;">
-                            <h4>✅ ठीक कैसे करें (स्टेप-बाय-स्टेप)</h4>
-                        </div>
-
-                        <div class="restricted-visual-guide">
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">1</div>
-                                <div class="rs-icon">⚙️</div>
-                                <div class="rs-title">फोन Settings खोलें</div>
-                                <div class="rs-desc">अपने फोन की मुख्य <strong>Settings</strong> ऐप खोलें।</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">2</div>
-                                <div class="rs-icon">📦</div>
-                                <div class="rs-title">Apps में जाएं</div>
-                                <div class="rs-desc"><strong>"Apps"</strong> या <strong>"App Management"</strong> पर टैप करें।</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">3</div>
-                                <div class="rs-icon">🔍</div>
-                                <div class="rs-title">ऐप ढूंढें</div>
-                                <div class="rs-desc">नीचे स्क्रॉल करें और <strong>"Settings Storage"</strong> (इंस्टॉल की गई ऐप) पर टैप करें।</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">4</div>
-                                <div class="rs-icon">⋮</div>
-                                <div class="rs-title">3 डॉट्स मेनू दबाएं</div>
-                                <div class="rs-desc">ऊपर दाएं कोने में <strong>तीन डॉट्स (⋮)</strong> मेनू आइकन पर टैप करें।</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">5</div>
-                                <div class="rs-icon">🔓</div>
-                                <div class="rs-title">Allow Restricted Settings</div>
-                                <div class="rs-desc">मेनू से <strong>"Allow restricted settings"</strong> पर टैप करें।</div>
-                            </div>
-                            <div class="rs-step-card">
-                                <div class="rs-step-num">6</div>
-                                <div class="rs-icon">🔑</div>
-                                <div class="rs-title">फोन लॉक डालें</div>
-                                <div class="rs-desc">अपना <strong>PIN / पैटर्न / पासवर्ड</strong> डालकर कन्फर्म करें।</div>
-                            </div>
-                        </div>
-
-                        <!-- Menu mockup -->
-                        <div style="margin: 20px 0;">
-                            <p style="font-weight: 600; margin-bottom: 10px; color: #f8fafc;">📋 3-डॉट मेनू कुछ ऐसा दिखेगा:</p>
-                            <div class="rs-phone-mockup">
-                                <div class="rs-phone-screen" style="min-height: auto;">
-                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                                        <span style="color: #fff; font-weight: 600; font-size: 0.9rem;">← App info</span>
-                                        <span style="color: #fff; font-size: 1.4rem; cursor: pointer; font-weight: bold;">⋮</span>
-                                    </div>
-                                    <div class="rs-menu-mock">
-                                        <div class="rs-menu-item highlight">🔓 Allow restricted settings</div>
-                                        <div class="rs-menu-item">Uninstall updates</div>
-                                        <div class="rs-menu-item">Open by default</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- After fixing -->
-                        <div class="note-box">
-                            <h4>✅ ऊपर के स्टेप्स पूरे करने के बाद:</h4>
-                            <ul>
-                                <li>वापस जाएं और <strong>Accessibility Service</strong> को ऑन करें → अब यह काम करेगी!</li>
-                                <li>वापस जाएं और <strong>Notification Listener</strong> को ऑन करें → अब यह काम करेगा!</li>
-                                <li><strong>SMS Permission</strong> अब "Allow" बटन दबाने पर मिल जाएगी।</li>
-                            </ul>
-                            <p style="margin-top: 10px; color: #2dd4bf;"><strong>💡 टिप:</strong> यह सिर्फ एक बार करना होता है। Restricted Settings को Allow करने के बाद, तीनों परमिशन्स सामान्य रूप से काम करेंगी।</p>
-                        </div>
-
-                    </div>
-                </div>
+    <header class="header">
+        <div class="container header-row">
+            <a href="https://famtoolapp.com" class="logo"><span>Fam</span>ToolApp</a>
+            <nav aria-label="Main navigation" data-aria="nav">
+                <a href="login-signup.html" data-text="panel">Parent Panel</a>
+                <a href="#setup" aria-current="page" data-text="title">Setup Guide</a>
+                <a href="#android" data-text="batteryNav">Android battery</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container" id="setup">
+        <div class="hero">
+            <h1 data-text="title">Setup Guide</h1>
+            <p data-text="intro">Create your account, install FamToolApp and review Android permissions and battery usage with the person who uses the phone.</p>
+            <div class="languages" role="group" aria-label="Guide language" data-aria="language" hidden>
+                <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+                <button type="button" lang="hi" data-lang="hi" aria-pressed="false">हिंदी</button>
             </div>
         </div>
-    </div>
-
+        <div id="setup-steps">
+            <section class="step">
+                <div class="copy">
+                    <span class="step-number" data-text="step1">STEP 1</span>
+                    <h2 data-text="accountTitle">Create and verify your account</h2>
+                    <ol>
+                        <li data-text="account1">Open the Parent Panel on the website and choose Sign Up.</li>
+                        <li data-text="account2">Open the verification email in Gmail and follow the link.</li>
+                        <li data-text="account3">Return to the Parent Panel and sign in with your verified email.</li>
+                    </ol>
+                </div>
+                <div class="visual" aria-hidden="true">
+                    <div class="panel">
+                        <div class="mock-title" data-text="panel">Parent Panel</div>
+                        <div class="demo-row" data-text="signUp">Sign Up</div>
+                        <div class="demo-row" data-text="email">Email address</div>
+                        <div class="demo-row primary" data-text="verify">Verify email</div>
+                    </div>
+                </div>
+            </section>
+            <section class="step">
+                <div class="copy">
+                    <span class="step-number" data-text="step2">STEP 2</span>
+                    <h2 data-text="installTitle">Download and install</h2>
+                    <ol>
+                        <li data-text="install1">Sign in to the official FamToolApp Parent Panel and choose the app download.</li>
+                        <li data-text="install2">Open the downloaded installer and confirm the app name before installing.</li>
+                        <li data-text="install3">Keep Play Protect on. If Android blocks the installation, pause and contact FamToolApp support.</li>
+                    </ol>
+                </div>
+                <div class="visual" aria-hidden="true">
+                    <div class="phone"><div class="phone-inner">
+                        <div class="phone-status"><span>9:41</span><span class="status-dot"></span></div>
+                        <div class="mock-title" data-text="downloads">Downloads</div>
+                        <div class="demo-row">FamToolApp</div>
+                        <div class="demo-row primary" data-text="installButton">Install</div>
+                    </div></div>
+                </div>
+            </section>
+            <section class="step">
+                <div class="copy">
+                    <span class="step-number" data-text="step3">STEP 3</span>
+                    <h2 data-text="signinTitle">Sign in on the phone</h2>
+                    <ol>
+                        <li data-text="signin1">Open FamToolApp and choose Sign In.</li>
+                        <li data-text="signin2">Use the same email and password you registered in the Parent Panel.</li>
+                        <li data-text="signin3">If sign-in fails, check that you verified the email before trying again.</li>
+                    </ol>
+                </div>
+                <div class="visual" aria-hidden="true">
+                    <div class="phone"><div class="phone-inner">
+                        <div class="phone-status"><span>9:41</span><span class="status-dot"></span></div>
+                        <div class="mock-title">FamToolApp</div>
+                        <div class="demo-row" data-text="email">Email address</div>
+                        <div class="demo-row" data-text="password">Password</div>
+                        <div class="demo-row primary" data-text="signInButton">Sign In</div>
+                    </div></div>
+                </div>
+            </section>
+            <section class="step">
+                <div class="copy">
+                    <span class="step-number" data-text="step4">STEP 4</span>
+                    <h2 data-text="permissionsTitle">Review permissions and notifications</h2>
+                    <ol>
+                        <li data-text="permissions1">In Android Settings, open Apps, select FamToolApp and open Permissions.</li>
+                        <li data-text="permissions2">Agree on which features to use with the person who uses the phone. Review each permission and grant only the access those features require.</li>
+                        <li data-text="permissions3">Review Notifications on the app information screen. If Android shows a Restricted Setting warning, keep the restriction in place and ask support about available features.</li>
+                    </ol>
+                    <a class="source" href="#android-permissions" data-text="permissionDemoLink">See the permission examples</a>
+                </div>
+                <div class="visual" aria-hidden="true">
+                    <div class="phone"><div class="phone-inner">
+                        <div class="phone-status"><span>9:41</span><span class="status-dot"></span></div>
+                        <div class="mock-title">FamToolApp</div>
+                        <div class="demo-row" data-text="permissionLabel">Permissions</div>
+                        <div class="demo-row" data-text="notifications">Notifications</div>
+                    </div></div>
+                </div>
+            </section>
+        </div>
+        <section class="device-section" id="android-permissions" aria-labelledby="permissions-heading">
+            <div class="section-head">
+                <h2 id="permissions-heading" data-text="accessTitle">When Android dims a permission toggle</h2>
+                <p data-text="accessIntro">A grey switch can have several causes. Read the message Android shows before changing anything.</p>
+            </div>
+            <div class="device-card device-grid">
+                <div>
+                    <h3 data-text="warningTitle">Accessibility and “Restricted setting”</h3>
+                    <p class="route-note" data-text="warningCopy">On Android 13 and later, Android may restrict sensitive settings for an app. An accessibility service can read what’s on the screen and interact with apps. If you see this warning, leave the setting in place and ask the app provider about supported setup options.</p>
+                    <details class="warning-demo">
+                        <summary data-text="warningDemo">Show the example warning</summary>
+                        <p class="demo-row warning-message" data-text="warningExample">Restricted setting · Android has blocked this setting for your security.</p>
+                    </details>
+                    <a class="source" href="https://support.google.com/android/answer/12623953" data-text="restrictionSource">Android Help · Restricted settings</a>
+                </div>
+                <div class="visual" aria-hidden="true">
+                    <div class="phone"><div class="phone-inner">
+                        <div class="phone-status"><span>9:41</span><span class="status-dot"></span></div>
+                        <div class="mock-title" data-text="accessLabel">Accessibility</div>
+                        <div class="demo-row locked-row">
+                            <span data-text="serviceLabel">Use service</span>
+                            <span class="locked-switch"></span>
+                        </div>
+                        <p class="screen-caption" data-text="lockedLabel">Example · switch unavailable</p>
+                    </div></div>
+                </div>
+                <div class="permission-notes">
+                    <h3 data-text="normalTitle">Review phone, call log and file access</h3>
+                    <p class="route-note" data-text="normalPath">Open Settings → Apps → choose the app → Permissions. Review the categories the app requests. Menu names and available categories can vary by phone and Android version.</p>
+                    <div class="permission-cards">
+                        <div class="demo-row"><strong data-text="phoneName">Phone</strong><p data-text="phoneMeaning">Make and manage calls.</p></div>
+                        <div class="demo-row"><strong data-text="logsName">Call logs</strong><p data-text="logsMeaning">Read or change call history.</p></div>
+                        <div class="demo-row"><strong data-text="filesName">Files</strong><p data-text="filesMeaning">Access files. Photos, videos and audio may appear as separate categories.</p></div>
+                    </div>
+                    <p class="route-note" data-text="normalNote">These categories describe app access. A denied permission alone does not indicate that Android’s Restricted settings protection is active.</p>
+                    <a class="source" href="https://support.google.com/android/answer/9431959" data-text="permissionsSource">Android Help · App permissions</a>
+                </div>
+            </div>
+        </section>
+        <section class="device-section" id="android" aria-labelledby="battery-title">
+            <div class="section-head">
+                <span class="step-number" data-text="step5">STEP 5</span>
+                <h2 id="battery-title" data-text="batteryTitle">Review battery and background usage</h2>
+                <p data-text="batteryIntro">Choose a phone brand and Android version. The illustrated menus show where to check which apps use battery.</p>
+                <p data-text="versionHelp">To find your version, open Settings → About phone → Android version. Check About phone for your model and software name, too.</p>
+            </div>
+            <div class="device-card" id="device-picker" hidden>
+                <div class="selectors">
+                    <label><span data-text="brand">Phone brand</span><select id="brand"></select></label>
+                    <label><span data-text="version">Android version</span><select id="version"></select></label>
+                    <label id="variant-field" hidden><span data-text="variant">Model or software</span><select id="variant"></select></label>
+                </div>
+                <div class="device-grid">
+                    <div>
+                        <h3 id="selection"></h3>
+                        <p class="route-status" id="route-status" role="status"></p>
+                        <p class="route-note" id="route-note"></p>
+                        <ol class="route" id="route"></ol>
+                        <a class="source" id="device-source"></a>
+                    </div>
+                    <div id="device-preview">
+                        <div class="visual">
+                            <div class="phone" aria-hidden="true"><div class="phone-inner">
+                                <div class="phone-status"><span>9:41</span><span class="status-dot"></span></div>
+                                <div class="screen" id="screen"></div>
+                            </div></div>
+                        </div>
+                        <div class="controls" role="group" aria-label="Preview controls" data-aria="controls">
+                            <button id="previous" type="button" data-text="previous">Previous</button>
+                            <button id="play" type="button" class="primary">Play preview</button>
+                            <button id="next" type="button" data-text="next">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <noscript><p>Open Settings on your phone and search for Battery usage. Check the manual for your exact model if the menu differs.</p></noscript>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <a href="login-signup.html" data-text="back">← Back to Parent Panel</a>
+            <a href="mailto:support@famtoolapp.com" data-text="support">Contact FamToolApp</a>
+        </div>
+    </footer>
     <script>
-        function setLang(lang) {
-            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-            if(lang === 'en') {
-                document.getElementById('content-hi').style.display = 'none';
-                document.getElementById('content-en').style.display = 'block';
-                document.querySelector('.lang-btn:nth-child(1)').classList.add('active');
-            } else {
-                document.getElementById('content-en').style.display = 'none';
-                document.getElementById('content-hi').style.display = 'block';
-                document.querySelector('.lang-btn:nth-child(2)').classList.add('active');
+        "use strict";
+
+        const hindi = {
+            permissionDemoLink: "परमिशन के उदाहरण देखें",
+            "accessTitle": "जब Android का टॉगल धुंधला दिखे",
+            "accessIntro": "स्विच धुंधला होने के कई कारण हो सकते हैं। कुछ बदलने से पहले Android का संदेश पढ़ें।",
+            "warningTitle": "Accessibility और “Restricted setting”",
+            "warningCopy": "Android 13 और उसके बाद के वर्ज़न में Android किसी ऐप की संवेदनशील सेटिंग रोक सकता है। Accessibility सर्विस स्क्रीन पर दिख रही जानकारी पढ़ सकती है और ऐप्स के साथ इंटरैक्ट कर सकती है। चेतावनी दिखे तो सेटिंग को वैसे ही रखें और ऐप सपोर्ट से उपलब्ध सेटअप विकल्प पूछें।",
+            "warningDemo": "चेतावनी का उदाहरण देखें",
+            "warningExample": "Restricted setting · Android ने आपकी सुरक्षा के लिए इस सेटिंग को रोक दिया है।",
+            "restrictionSource": "Android सहायता · Restricted settings",
+            "accessLabel": "Accessibility · एक्सेसिबिलिटी",
+            "serviceLabel": "Use service · सर्विस इस्तेमाल करें",
+            "lockedLabel": "उदाहरण · स्विच उपलब्ध नहीं है",
+            "normalTitle": "फ़ोन, कॉल हिस्ट्री और फ़ाइल एक्सेस देखें",
+            "normalPath": "Settings → Apps → ऐप चुनें → Permissions खोलें। ऐप ने कौन-सी परमिशन मांगी हैं, देखें। मेनू के नाम और कैटेगरी फ़ोन व Android वर्ज़न के हिसाब से बदल सकते हैं।",
+            "phoneName": "Phone · फ़ोन",
+            "phoneMeaning": "कॉल करना और संभालना।",
+            "logsName": "Call logs · कॉल हिस्ट्री",
+            "logsMeaning": "कॉल की हिस्ट्री पढ़ना या बदलना।",
+            "filesName": "Files · फ़ाइलें",
+            "filesMeaning": "फ़ाइलों तक पहुँच। फ़ोटो, वीडियो और ऑडियो अलग कैटेगरी में दिख सकते हैं।",
+            "normalNote": "ये कैटेगरी बताती हैं कि ऐप को किस चीज़ तक एक्सेस मिलता है। सिर्फ़ परमिशन का अस्वीकार होना Android की Restricted settings सुरक्षा का संकेत नहीं है।",
+            "nav": "मुख्य नेविगेशन",
+            "language": "गाइड की भाषा",
+            "panel": "पैरेंट पैनल",
+            "title": "सेटअप गाइड",
+            "batteryNav": "Android बैटरी",
+            "intro": "अकाउंट बनाएं, FamToolApp इंस्टॉल करें और फ़ोन इस्तेमाल करने वाले व्यक्ति के साथ Android की परमिशन और बैटरी उपयोग देखें।",
+            "permissionsSource": "Android सहायता · ऐप परमिशन",
+            "step5": "स्टेप 5",
+            "controls": "प्रीव्यू के कंट्रोल",
+            "batteryTitle": "बैटरी और बैकग्राउंड उपयोग देखें",
+            "batteryIntro": "फ़ोन का ब्रांड और Android वर्ज़न चुनें। मॉकअप में दिख रहे मेनू से देखें कि कौन-से ऐप बैटरी इस्तेमाल कर रहे हैं।",
+            "versionHelp": "वर्ज़न देखने के लिए Settings → About phone → Android version खोलें। About phone में मॉडल और सॉफ़्टवेयर का नाम भी देखें।",
+            "brand": "फ़ोन ब्रांड",
+            "version": "Android वर्ज़न",
+            "variant": "मॉडल या सॉफ़्टवेयर",
+            "previous": "पिछला",
+            "next": "अगला",
+            "back": "← पैरेंट पैनल पर वापस जाएं",
+            "support": "FamToolApp से संपर्क करें",
+            "step1": "स्टेप 1",
+            "accountTitle": "अकाउंट बनाएं और ईमेल वेरिफ़ाई करें",
+            "account1": "वेबसाइट पर पैरेंट पैनल खोलें और Sign Up चुनें।",
+            "account2": "Gmail में वेरिफ़िकेशन ईमेल खोलें और दिए गए लिंक पर जाएं।",
+            "account3": "पैरेंट पैनल पर वापस जाएं और वेरिफ़ाइड ईमेल से साइन इन करें।",
+            "signUp": "Sign Up · अकाउंट बनाएं",
+            "email": "ईमेल पता",
+            "verify": "ईमेल वेरिफ़ाई करें",
+            "step2": "स्टेप 2",
+            "installTitle": "ऐप डाउनलोड और इंस्टॉल करें",
+            "install1": "FamToolApp के आधिकारिक पैरेंट पैनल में साइन इन करें और ऐप डाउनलोड का विकल्प चुनें।",
+            "install2": "डाउनलोड की गई इंस्टॉलर फ़ाइल खोलें और इंस्टॉल करने से पहले ऐप का नाम जांचें।",
+            "install3": "Play Protect चालू रखें। अगर Android इंस्टॉलेशन रोकता है, तो आगे बढ़ने से पहले FamToolApp सपोर्ट से संपर्क करें।",
+            "downloads": "डाउनलोड",
+            "installButton": "Install · इंस्टॉल करें",
+            "step3": "स्टेप 3",
+            "signinTitle": "फ़ोन पर साइन इन करें",
+            "signin1": "FamToolApp खोलें और Sign In चुनें।",
+            "signin2": "वही ईमेल और पासवर्ड डालें जो पैरेंट पैनल में रजिस्टर किया था।",
+            "signin3": "साइन इन में दिक्कत हो, तो फिर से कोशिश करने से पहले जांचें कि ईमेल वेरिफ़ाई है।",
+            "password": "पासवर्ड",
+            "signInButton": "Sign In · साइन इन करें",
+            "step4": "स्टेप 4",
+            "permissionsTitle": "परमिशन और नोटिफ़िकेशन देखें",
+            "permissions1": "Android की Settings में Apps खोलें, FamToolApp चुनें और Permissions पर जाएं।",
+            "permissions2": "फ़ोन इस्तेमाल करने वाले व्यक्ति के साथ तय करें कि कौन-से फ़ीचर इस्तेमाल होंगे। हर परमिशन देखें और केवल ज़रूरी एक्सेस दें।",
+            "permissions3": "ऐप की जानकारी वाले पेज पर Notifications देखें। अगर Android ‘Restricted Setting’ की चेतावनी दिखाए, तो रोक को रहने दें और उपलब्ध फ़ीचर के बारे में सपोर्ट से पूछें।",
+            "permissionLabel": "Permissions · परमिशन",
+            "notifications": "Notifications · नोटिफ़िकेशन"
+        };
+
+        // Each route is an example documented for a named model or software menu.
+        const routes = {
+            oppoOld: ["ColorOS 5.1–13", "https://support.oppo.com/en/answer/?aid=2171043", ["settings", "battery", "usageByApp"]],
+            oppoNew: ["ColorOS 14+", "https://support.oppo.com/en/answer/?aid=2171043", ["settings", "battery", "usageSection"]],
+            vivo: ["Background power consumption management", "https://asia-exstatic-vivofs.vivo.com/PSee2l50xoirPK7y/1709715366998/f9532f1c8e2f58c1c7f9b8a7cfeba7bc.pdf", ["settings", "battery", "backgroundPower"]],
+            galaxyCare: ["Battery and device care", "https://www.samsung.com/us/support/galaxy-battery/optimization/", ["settings", "deviceCare", "battery", "graph", "app"]],
+            galaxyBattery: ["Battery → Background usage limits", "https://www.samsung.com/us/support/answer/ANS10002534/", ["settings", "battery", "backgroundLimits", "sleeping"]],
+            moto10: ["moto g power · Android 10", "https://help.motorola.com/hc/3186/10/pdf/help-moto-g-power-10-na-en-us.pdf", ["settings", "battery", "usageDetails", "app"]],
+            motoMenu: ["Motorola 1784 · Android 11", "https://help.motorola.com/hc/1784/11/global/en-us/CGd0e521.html", ["settings", "battery", "more", "usage"]],
+            motoDetails: ["Motorola 7122 · Android 11", "https://help.motorola.com/hc/7122/11/global/en-us/CGd0e521.html", ["settings", "battery", "usageDetails", "app"]],
+            moto12: ["Motorola 3231 · Android 12", "https://help.motorola.com/hc/3231/12/global/en-us/CGd0e521.html", ["settings", "battery", "usage", "app"]],
+            moto13: ["Motorola 3453 · Android 13", "https://help.motorola.com/hc/3453/13/global/en-us/CGd0e521.html", ["settings", "battery", "usage", "app"]],
+            moto14: ["moto g54 5G · Android 14", "https://help.motorola.com/hc/3454/14/global/en-us/CGd0e521.html", ["settings", "battery", "usage", "app"]],
+            moto15: ["moto g05 · Android 15", "https://help.motorola.com/hc/3517/15/global/en-us/CGd0e521.html", ["settings", "battery", "usage", "app"]],
+            moto16: ["motorola edge 2026 · Android 16", "https://help.motorola.com/hc/7176/16/na/en-us/CGd0e521.html", ["settings", "battery", "usage", "app"]],
+            xiaomiChart: ["Battery saver → Line chart", "https://www.mi.com/global/support/article/KA-36289/", ["settings", "battery", "saverPage", "chart"]],
+            redmiRanking: ["REDMI Note 13", "https://www.mi.com/global/support/faq/details/KA-483278/", ["settings", "battery", "ranking"]],
+            oxygen14: ["OxygenOS 14", "https://service.oneplus.com/content/dam/support/user-manuals/common/OxygenOS_14.0_User_Manual.pdf", ["settings", "battery", "batteryUsageDetails"]],
+            realme: ["Battery usage details", "https://www.realme.com/global/support/kw/doc/2062266", ["settings", "battery", "batteryUsageDetails"]],
+            nothing: ["Battery usage", "https://support.nothing.tech/hc/en-us/articles/22754485807249", ["settings", "battery", "usage"]],
+            pixel: ["Pixel · View by apps", "https://support.google.com/pixelphone/answer/14101646", ["settings", "battery", "usage", "viewApps"]]
+        };
+
+        const brands = {
+            OPPO: ["oppoOld", "oppoNew"],
+            vivo: ["vivo"],
+            Samsung: ["galaxyCare", "galaxyBattery"],
+            Motorola: [],
+            "Xiaomi / Redmi / Mi": ["xiaomiChart", "redmiRanking"],
+            Google: ["pixel"],
+            OnePlus: [],
+            realme: ["realme"],
+            iQOO: [],
+            POCO: [],
+            Nothing: ["nothing"],
+            Nokia: [],
+            "Other / अन्य": []
+        };
+
+        const versionedBrands = {
+            OnePlus: {14: ["oxygen14"]},
+            Motorola: {
+                10: ["moto10"],
+                11: ["motoMenu", "motoDetails"],
+                12: ["moto12"],
+                13: ["moto13"],
+                14: ["moto14"],
+                15: ["moto15"],
+                16: ["moto16"]
             }
+        };
+
+        const menus = {
+            settings: ["Settings", "फ़ोन की Settings खोलें"],
+            battery: ["Battery", "बैटरी का पेज खोलें"],
+            usageByApp: ["Battery usage by app", "हर ऐप का बैटरी उपयोग देखें"],
+            usageSection: ["Battery usage", "Battery पेज पर नीचे स्क्रॉल करके उपयोग देखें"],
+            backgroundPower: ["Background power consumption management", "बैकग्राउंड में ऐप्स का बैटरी उपयोग देखें"],
+            deviceCare: ["Battery and device care", "डिवाइस केयर खोलें"],
+            graph: ["Battery graph", "बैटरी ग्राफ़ खोलें"],
+            app: ["App", "सूची में ऐप चुनें"],
+            backgroundLimits: ["Background usage limits", "बैकग्राउंड उपयोग की सूची खोलें"],
+            sleeping: ["Sleeping apps", "देखें कौन-से ऐप स्लीप में हैं"],
+            more: ["More options (⋮)", "तीन बिंदुओं वाला मेनू खोलें"],
+            usage: ["Battery usage", "बैटरी उपयोग देखें"],
+            batteryUsageDetails: ["Battery usage details", "बैटरी उपयोग की जानकारी खोलें"],
+            usageDetails: ["Usage details", "बैटरी उपयोग की जानकारी खोलें"],
+            saverPage: ["Battery saver", "Battery saver पेज खोलें"],
+            chart: ["Line chart", "पावर उपयोग का चार्ट देखें"],
+            ranking: ["Power consumption ranking", "ऐप्स के बैटरी उपयोग की सूची देखें"],
+            viewApps: ["View by apps", "ऐप के हिसाब से सूची देखें"],
+            search: ["Search Settings", "Settings में खोज खोलें"],
+            searchBattery: ["Search for “Battery usage”", "खोज में “Battery usage” लिखें"]
+        };
+
+        const messages = {
+            unlisted: ["Choose a matching example if listed", "मेल खाता उदाहरण सूची से चुनें"],
+            documented: ["Manufacturer-documented example", "निर्माता के दस्तावेज़ से लिया गया उदाहरण"],
+            example: ["Match the selected example to About phone or to the menu names you see. Labels can vary by update and region.", "चुने हुए उदाहरण को About phone या फ़ोन पर दिख रहे मेनू से मिलाएं। अपडेट और क्षेत्र के हिसाब से नाम बदल सकते हैं।"],
+            fallback: ["Exact menus are unverified for this selection.", "इस चयन के लिए सटीक मेनू की पुष्टि नहीं है।"],
+            fallbackNote: ["Try searching Settings for “Battery usage.” If there is no match, check your exact model’s support manual.", "Settings में “Battery usage” खोजें। परिणाम न मिले, तो अपने मॉडल का सपोर्ट मैनुअल देखें।"],
+            manual: ["Manufacturer instructions", "निर्माता के निर्देश"],
+            androidHelp: ["Android Help · Find your version", "Android सहायता · अपना वर्ज़न देखें"],
+            play: ["Play preview", "प्रीव्यू चलाएं"],
+            pause: ["Pause", "रोकें"],
+            replay: ["Replay", "फिर चलाएं"],
+            result: ["Review this screen on your phone", "अपने फ़ोन पर यह स्क्रीन देखें"],
+            illustration: ["Illustration", "उदाहरण स्क्रीन"]
+        };
+
+        const element = (id) => document.getElementById(id);
+        const brand = element("brand");
+        const version = element("version");
+        const variant = element("variant");
+        const routeList = element("route");
+        const screen = element("screen");
+        const play = element("play");
+        const previous = element("previous");
+        const next = element("next");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const localized = [...document.querySelectorAll("[data-text], [data-aria]")];
+        const languageButtons = document.querySelectorAll("[data-lang]");
+        const english = new Map(localized.map((node) => [
+            node, node.hasAttribute("data-aria") ? node.getAttribute("aria-label") : node.textContent
+        ]));
+
+        let language = "en";
+        let activeRoute = [];
+        let position = 0;
+        let timer = null;
+
+        function message(key) {
+            return messages[key][language === "hi" ? 1 : 0];
+        }
+
+        for (const name of Object.keys(brands)) brand.add(new Option(name, name));
+        for (let number = 10; number <= 16; number++) version.add(new Option("Android " + number, number));
+        brand.value = "Samsung";
+        version.value = "16";
+
+        function updatePlayback() {
+            const key = timer !== null ? "pause" : position === activeRoute.length - 1 ? "replay" : "play";
+            play.textContent = message(key);
+        }
+
+        function pause() {
+            if (timer !== null) window.clearInterval(timer);
+            timer = null;
+            updatePlayback();
+        }
+
+        function showStep(index, animate = true) {
+            position = index;
+            routeList.querySelectorAll("button").forEach((button, stepIndex) => {
+                if (stepIndex === index) button.setAttribute("aria-current", "step");
+                else button.removeAttribute("aria-current");
+            });
+            const heading = document.createElement("h3");
+            heading.textContent = menus[activeRoute[index]][0];
+            const target = document.createElement("div");
+            const following = activeRoute[index + 1];
+            target.className = following ? "demo-row target" : "demo-row";
+            target.textContent = following ? menus[following][0] : message("result");
+            const caption = document.createElement("small");
+            caption.className = "screen-caption";
+            caption.textContent = message("illustration");
+            screen.replaceChildren(heading, target, caption);
+            screen.classList.remove("animate");
+            if (animate && !reducedMotion.matches) {
+                void screen.offsetWidth;
+                screen.classList.add("animate");
+            }
+            previous.disabled = index === 0;
+            next.disabled = index === activeRoute.length - 1;
+            updatePlayback();
+        }
+
+        function renderRoute(index = 0) {
+            pause();
+            const selected = routes[variant.value];
+            element("selection").textContent = brand.value + " · Android " + version.value;
+            element("route-status").textContent = message(selected ? "documented" : "fallback");
+            element("route-note").textContent = message(selected ? "example" : "fallbackNote");
+            const source = element("device-source");
+            source.href = selected ? selected[1] : "https://support.google.com/android/answer/15728187";
+            source.textContent = message(selected ? "manual" : "androidHelp");
+            activeRoute = selected ? selected[2] : ["settings", "search", "searchBattery"];
+            routeList.replaceChildren();
+            activeRoute.forEach((key, stepIndex) => {
+                const item = document.createElement("li");
+                const button = document.createElement("button");
+                const number = document.createElement("span");
+                const label = document.createElement("span");
+                const [name, description] = menus[key];
+                button.type = "button";
+                number.textContent = stepIndex + 1;
+                number.setAttribute("aria-hidden", "true");
+                label.textContent = language === "hi" ? name + " · " + description : name;
+                button.append(number, label);
+                button.addEventListener("click", () => {
+                    pause();
+                    showStep(stepIndex);
+                });
+                item.append(button);
+                routeList.append(item);
+            });
+            showStep(Math.min(index, activeRoute.length - 1), false);
+        }
+
+        function updateVariants(preserve = false) {
+            const currentValue = preserve ? variant.value : "";
+            const versioned = versionedBrands[brand.value];
+            const options = versioned ? versioned[version.value] || [] : brands[brand.value];
+            variant.replaceChildren(new Option(message("unlisted"), ""));
+            for (const key of options) variant.add(new Option(routes[key][0], key));
+            variant.value = options.includes(currentValue) ? currentValue : "";
+            variant.disabled = options.length === 0;
+            element("variant-field").hidden = variant.disabled;
+            renderRoute(preserve ? position : 0);
+        }
+
+        function setLanguage(nextLanguage) {
+            language = nextLanguage;
+            document.documentElement.lang = language;
+            localized.forEach((node) => {
+                const key = node.dataset.aria || node.dataset.text;
+                const value = language === "hi" ? hindi[key] : english.get(node);
+                if (node.hasAttribute("data-aria")) node.setAttribute("aria-label", value);
+                else node.textContent = value;
+            });
+            languageButtons.forEach((button) => {
+                button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+            });
+            updateVariants(true);
+        }
+
+        languageButtons.forEach((button) => {
+            button.addEventListener("click", () => setLanguage(button.dataset.lang));
+        });
+        brand.addEventListener("change", () => updateVariants());
+        version.addEventListener("change", () => updateVariants());
+        variant.addEventListener("change", () => renderRoute());
+        previous.addEventListener("click", () => {
+            pause();
+            showStep(position - 1);
+        });
+        next.addEventListener("click", () => {
+            pause();
+            showStep(position + 1);
+        });
+        play.addEventListener("click", () => {
+            if (timer !== null) {
+                pause();
+                return;
+            }
+            if (position === activeRoute.length - 1) showStep(0);
+            timer = window.setInterval(() => {
+                showStep(position + 1);
+                if (position === activeRoute.length - 1) pause();
+            }, 1500);
+            updatePlayback();
+        });
+
+        function updateMotionControls() {
+            if (reducedMotion.matches) pause();
+            play.hidden = reducedMotion.matches;
+        }
+
+        reducedMotion.addEventListener("change", updateMotionControls);
+        updateMotionControls();
+        updateVariants();
+        element("device-picker").hidden = false;
+        document.querySelector(".languages").hidden = false;
+
+        if ("IntersectionObserver" in window && !reducedMotion.matches) {
+            const observer = new IntersectionObserver((entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    entry.target.classList.add("reveal");
+                    observer.unobserve(entry.target);
+                }
+            }, { threshold: .15 });
+            document.querySelectorAll(".step").forEach((step) => observer.observe(step));
         }
     </script>
 </body>
