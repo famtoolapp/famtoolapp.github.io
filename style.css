@@ -104,42 +104,109 @@ body { font-family: 'Poppins', sans-serif; background-color: var(--bg-main); col
 /* Permissions Grid */
 .perm-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.9rem;
 }
 
 .permission-card {
     background: var(--glass-surface);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 1.2rem;
+    padding: 1rem 0.9rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 8px;
-    transition: 0.3s;
+    gap: 6px;
+    transition: 0.25s ease;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
 }
 
 .permission-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     border-color: var(--accent-teal);
 }
 
-.permission-card div {
+.permission-card.perm-allowed {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(74, 222, 128, 0.45);
+}
+
+.permission-card.perm-denied {
+    background: rgba(244, 63, 94, 0.12);
+    border-color: rgba(251, 113, 133, 0.45);
+}
+
+.permission-card.perm-unknown {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(251, 191, 36, 0.45);
+}
+
+.permission-card.perm-optional {
+    background: rgba(51, 65, 85, 0.35);
+    border-color: rgba(148, 163, 184, 0.28);
+}
+
+.permission-card .perm-label {
     font-weight: 600;
+    font-size: 0.92rem;
     color: var(--text-primary);
+}
+
+.permission-card .perm-sub {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
 }
 
 .status-item-value.on {
     color: var(--accent-green);
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 0.86rem;
 }
 
 .status-item-value.off {
     color: var(--accent-red);
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 0.86rem;
+}
+
+.status-item-value.warn {
+    color: #fbbf24;
+    font-weight: 700;
+    font-size: 0.84rem;
+}
+
+.status-item-value.opt {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.84rem;
+}
+
+.perm-summary-banner {
+    margin-top: 14px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.perm-summary-banner.all-ok {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(74, 222, 128, 0.45);
+    color: #a7f3d0;
+}
+
+.perm-summary-banner.has-missing {
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(251, 113, 133, 0.45);
+    color: #fecdd3;
+}
+
+.perm-summary-banner.needs-update {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fde68a;
 }
 
 /* Live Location */
